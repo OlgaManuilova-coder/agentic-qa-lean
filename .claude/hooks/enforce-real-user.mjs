@@ -9,6 +9,8 @@
 // forces the UI proves nothing and hides real defects.
 //
 // Contract (Claude Code hooks): JSON on stdin; exit 0 = allow; exit 2 = block, stderr goes to the agent.
+// Fails closed: input that is not a JSON object with a tool_input object is blocked, never allowed
+// (a crash would exit 1, which Claude Code does not treat as a block).
 // Escape hatch for a reviewed, documented case: put /* @allow-eval: <reason> */ in the script.
 
 import { readFileSync } from 'node:fs';
@@ -33,13 +35,16 @@ export function decide(toolInput = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('enforce-real-user.mjs')) {
-  let input = {};
+  const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  let input = null;
   try {
-    input = JSON.parse(readFileSync(0, 'utf8') || '{}');
+    input = JSON.parse(readFileSync(0, 'utf8'));
   } catch {
-    process.exit(0); // never break the session on malformed input
+    // unreadable input is refused below, not allowed
   }
-  const verdict = decide(input.tool_input);
+  const verdict = isObject(input) && isObject(input.tool_input)
+    ? decide(input.tool_input)
+    : { allow: false, reason: 'the hook could not read the tool call (stdin is not a JSON object with a tool_input object)' };
   if (!verdict.allow) {
     process.stderr.write(
       `BLOCKED by real-user rule: ${verdict.reason}.\n` +

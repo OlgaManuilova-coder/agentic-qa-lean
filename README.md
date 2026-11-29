@@ -281,7 +281,7 @@ and the verification run, with the merge left to a human.
 
 ## Guardrails
 
-- **Real-user hook.** `.claude/hooks/enforce-real-user.mjs` blocks JavaScript evaluation through any browser MCP tool, except read-only measurement. An agent cannot "pass" a case by clicking a disabled button through JS.
+- **Real-user hook.** `.claude/hooks/enforce-real-user.mjs` blocks JavaScript evaluation through any browser MCP tool, except read-only measurement. An agent cannot "pass" a case by clicking a disabled button through JS. The hook fails closed: a tool call it cannot read (malformed or non-object input) is blocked, not allowed.
 - **Lane isolation.** Each lane is a separate MCP server with `isolated: true`, so no cookies or cart are shared between agents.
 - **Evidence or it did not happen.** A FAIL needs a screenshot and expected vs actual. Otherwise it is reported as AMBIGUOUS.
 - **Gates.** `suites:lint` keeps the data honest and `npm test` covers the code. No code means no unit test.
