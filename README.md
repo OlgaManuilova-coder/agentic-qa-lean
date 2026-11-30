@@ -16,14 +16,14 @@ The demo target is [SauceDemo](https://www.saucedemo.com), a public practice sho
 > evaluation. It is intentionally limited (4 agents, 5 commands, 3 skills, 1 hook, no tracker integration, no
 > secrets management) and is not intended for production use as is.
 >
-> **Agentic QA Enterprise**, the full implementation, is a **separate, proprietary offering**. It is
+> **Agentic QA Enterprise** (the Full edition), the full implementation, is a **separate, proprietary offering**. It is
 > **not open source**, **not contained in this repository**, and **not covered by this repository's
 > Apache 2.0 license**. It is available only through a commercial engagement (licensing, implementation and
 > support). [Contact me on LinkedIn](https://www.linkedin.com/in/olga-manuylova/).
 
 ## Editions
 
-| | **agentic-qa-lean** (this repository) | **Agentic QA Enterprise** |
+| | **agentic-qa-lean** (this repository) | **Agentic QA Enterprise** (Full edition) |
 |---|---|---|
 | Purpose | Reference implementation: learn and evaluate the approach | Production implementation for teams and organisations |
 | Availability | Public, open source (Apache 2.0) | Proprietary, commercial licence, private |
@@ -104,7 +104,7 @@ Read [docs/architecture.md](docs/architecture.md) for the details and the reason
 **Prerequisites:** Node.js 22+, Git, and [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) (CLI, desktop app or IDE extension).
 
 ```bash
-git clone <your-gitlab-url>/agentic-qa-lean.git
+git clone https://github.com/OlgaManuilova-coder/agentic-qa-lean.git
 cd agentic-qa-lean
 npm install
 npx playwright install chromium firefox   # browsers for the MCP lanes and the specs
@@ -322,6 +322,8 @@ The short version, with the long version in [docs/playbook.md](docs/playbook.md)
 | Firefox lane clicks time out | Keep the Firefox window visible; the lane config already disables occlusion tracking |
 
 ## Further reading
+
+- [agentic-sdlc-lean](https://github.com/OlgaManuilova-coder/agentic-sdlc-lean): the companion reference implementation of the Agentic SDLC Framework; this QA method plugs in as its Verify stage
 
 - [docs/architecture.md](docs/architecture.md): components, data flow and design decisions
 - [docs/csv-format.md](docs/csv-format.md): the case format, in full
